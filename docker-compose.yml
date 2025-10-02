@@ -1,0 +1,37 @@
+services:
+  tor:
+    build: ./docker/tor
+    container_name: tor
+    ports: ["9050:9050"]
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "9050"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  playground:
+    image: nginx:alpine
+    container_name: playground
+    ports: ["8080:80"]
+    volumes:
+      - ./playground:/usr/share/nginx/html
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  app:
+    build: .
+    depends_on:
+      tor:
+        condition: service_healthy
+      playground:
+        condition: service_healthy
+    env_file: .env
+    volumes:
+      - ./storage:/app/storage
+      - ./configs:/app/configs
+    command: ["python", "-m", "src.app", "run", "--target", "playground", "--screenshots"]
+    tty: true
+    stdin_open: true

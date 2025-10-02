@@ -1,0 +1,28 @@
+[project]
+name = "darkweb-scraper-starter"
+version = "0.1.0"
+description = "Research-oriented dark web scraper starter with Tor, allow-list, redaction, and CI."
+authors = [{name = "Your Name"}]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32.0",
+  "beautifulsoup4>=4.12.0",
+  "PyYAML>=6.0.1",
+  "pydantic>=2.8.0",
+  "typing-extensions>=4.12.0",
+  "selenium>=4.15.0",
+  "Pillow>=10.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "ruff>=0.6.4",
+  "safety>=3.2.0",
+  "sqlite-utils>=3.37"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

@@ -1,0 +1,11 @@
+targets:
+  - name: playground
+    base_url: "http://localhost:8080/"
+    allowed_patterns:
+      - "^http://localhost:8080/.*$"
+    start_urls:
+      - "http://localhost:8080/index.html"
+    per_target_delay_seconds: 1
+    max_pages: 50
+    parsers:
+      - "simple_forum"

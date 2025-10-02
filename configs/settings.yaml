@@ -1,0 +1,14 @@
+user_agent: "darkweb-scraper-starter/0.1 (+research)"
+global_delay_seconds: 3
+retry:
+  attempts: 3
+  backoff_seconds: 2
+storage:
+  format: jsonl  # jsonl | sqlite
+  path: "storage/out"
+tor:
+  use: true
+  host: tor
+  port: 9050
+redact_pii: true
+http_timeout: 20
